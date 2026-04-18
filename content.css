@@ -1,0 +1,592 @@
+/* ============================================================
+   T&C Red Flagger — Content Script Styles
+   Scoped with 'tc-flagger-' prefix to avoid page conflicts
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ----------------------------------------------------------
+   FLOATING BADGE
+   ---------------------------------------------------------- */
+
+#tc-flagger-badge {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 2147483647; /* Max z-index */
+  opacity: 0;
+  transform: translateY(20px) scale(0.9);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#tc-flagger-badge.tc-flagger-badge-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.tc-flagger-badge-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, rgba(15, 15, 25, 0.92), rgba(25, 25, 45, 0.95));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 100, 100, 0.25);
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+}
+
+.tc-flagger-badge-inner:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 100, 100, 0.5);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(255, 80, 80, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.tc-flagger-badge-inner:active {
+  transform: translateY(0px) scale(0.97);
+}
+
+.tc-flagger-badge-icon {
+  font-size: 22px;
+  line-height: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 180, 50, 0.4));
+}
+
+.tc-flagger-badge-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e8e8f0;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* Subtle pulsing glow animation on the badge */
+@keyframes tc-flagger-pulse {
+  0%, 100% { box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05), 0 0 15px rgba(255,80,80,0.0); }
+  50% { box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05), 0 0 20px rgba(255,80,80,0.15); }
+}
+
+#tc-flagger-badge.tc-flagger-badge-visible .tc-flagger-badge-inner {
+  animation: tc-flagger-pulse 3s ease-in-out infinite;
+}
+
+#tc-flagger-badge.tc-flagger-badge-visible .tc-flagger-badge-inner:hover {
+  animation: none;
+}
+
+/* ----------------------------------------------------------
+   PANEL
+   ---------------------------------------------------------- */
+
+#tc-flagger-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 400px;
+  max-width: 100vw;
+  height: 100vh;
+  z-index: 2147483647;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #d4d4e0;
+  box-sizing: border-box;
+}
+
+#tc-flagger-panel.tc-flagger-panel-visible {
+  transform: translateX(0);
+}
+
+#tc-flagger-panel * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.tc-flagger-panel-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: linear-gradient(170deg, rgba(12, 12, 22, 0.97), rgba(18, 18, 32, 0.98));
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Header */
+.tc-flagger-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+  flex-shrink: 0;
+}
+
+.tc-flagger-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f0f0f8;
+  letter-spacing: 0.2px;
+}
+
+.tc-flagger-panel-logo {
+  font-size: 22px;
+  filter: drop-shadow(0 0 8px rgba(255, 180, 50, 0.4));
+}
+
+.tc-flagger-panel-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tc-flagger-panel-close:hover {
+  background: rgba(255, 70, 70, 0.15);
+  border-color: rgba(255, 70, 70, 0.3);
+  color: #ff6b6b;
+}
+
+/* Body */
+.tc-flagger-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+
+.tc-flagger-panel-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.tc-flagger-panel-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tc-flagger-panel-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+/* Footer */
+.tc-flagger-panel-footer {
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+  flex-shrink: 0;
+}
+
+.tc-flagger-disclaimer {
+  font-size: 11px;
+  color: #8a8a9a;
+  line-height: 1.5;
+}
+
+.tc-flagger-disclaimer strong {
+  color: #c0a050;
+}
+
+/* ----------------------------------------------------------
+   LOADING STATE
+   ---------------------------------------------------------- */
+
+.tc-flagger-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.tc-flagger-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(255, 255, 255, 0.08);
+  border-top-color: #ff6b6b;
+  border-radius: 50%;
+  animation: tc-flagger-spin 0.8s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes tc-flagger-spin {
+  to { transform: rotate(360deg); }
+}
+
+.tc-flagger-loading-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e0e0ec;
+  margin-bottom: 8px;
+}
+
+.tc-flagger-loading-sub {
+  font-size: 13px;
+  color: #6b6b80;
+}
+
+/* ----------------------------------------------------------
+   ERROR STATE
+   ---------------------------------------------------------- */
+
+.tc-flagger-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.tc-flagger-error-icon {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.tc-flagger-error-msg {
+  font-size: 14px;
+  color: #d4d4e0;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.tc-flagger-error-hint {
+  font-size: 13px;
+  color: #7a7a90;
+  margin-bottom: 20px;
+}
+
+.tc-flagger-retry-btn {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.tc-flagger-retry-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(255, 90, 50, 0.35);
+}
+
+/* ----------------------------------------------------------
+   RESULTS
+   ---------------------------------------------------------- */
+
+/* Risk Score */
+.tc-flagger-risk-score {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.tc-flagger-risk-gauge {
+  margin-bottom: 12px;
+}
+
+.tc-flagger-risk-number {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.tc-flagger-risk-label {
+  font-size: 12px;
+  color: #6b6b80;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.tc-flagger-risk-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.tc-flagger-risk-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 0 10px currentColor;
+}
+
+/* Summary */
+.tc-flagger-summary {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.tc-flagger-summary p {
+  font-size: 13px;
+  color: #b0b0c0;
+  line-height: 1.65;
+}
+
+/* Severity Counts */
+.tc-flagger-counts {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tc-flagger-count {
+  flex: 1;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tc-flagger-count-num {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.tc-flagger-count-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 600;
+}
+
+.tc-flagger-count-critical .tc-flagger-count-num { color: #ff4d4f; }
+.tc-flagger-count-critical .tc-flagger-count-label { color: #ff4d4f80; }
+.tc-flagger-count-critical { border-color: rgba(255, 77, 79, 0.15); }
+
+.tc-flagger-count-warning .tc-flagger-count-num { color: #faad14; }
+.tc-flagger-count-warning .tc-flagger-count-label { color: #faad1480; }
+.tc-flagger-count-warning { border-color: rgba(250, 173, 20, 0.15); }
+
+.tc-flagger-count-info .tc-flagger-count-num { color: #1890ff; }
+.tc-flagger-count-info .tc-flagger-count-label { color: #1890ff80; }
+.tc-flagger-count-info { border-color: rgba(24, 144, 255, 0.15); }
+
+/* No Flags */
+.tc-flagger-no-flags {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.tc-flagger-no-flags-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.tc-flagger-no-flags p {
+  font-size: 16px;
+  font-weight: 600;
+  color: #52c41a;
+}
+
+.tc-flagger-no-flags-sub {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #6b6b80 !important;
+  margin-top: 6px;
+}
+
+/* Flag Cards */
+.tc-flagger-flags {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tc-flagger-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 16px;
+  transition: all 0.25s ease;
+  animation: tc-flagger-card-in 0.4s ease both;
+}
+
+.tc-flagger-card:nth-child(1) { animation-delay: 0.05s; }
+.tc-flagger-card:nth-child(2) { animation-delay: 0.1s; }
+.tc-flagger-card:nth-child(3) { animation-delay: 0.15s; }
+.tc-flagger-card:nth-child(4) { animation-delay: 0.2s; }
+.tc-flagger-card:nth-child(5) { animation-delay: 0.25s; }
+.tc-flagger-card:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes tc-flagger-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tc-flagger-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.tc-flagger-card-critical {
+  border-left: 3px solid #ff4d4f;
+}
+
+.tc-flagger-card-warning {
+  border-left: 3px solid #faad14;
+}
+
+.tc-flagger-card-info {
+  border-left: 3px solid #1890ff;
+}
+
+.tc-flagger-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.tc-flagger-severity-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tc-flagger-category-badge {
+  font-size: 11px;
+  color: #7a7a90;
+  padding: 3px 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+}
+
+.tc-flagger-card-quote {
+  font-size: 12.5px;
+  color: #9a9ab0;
+  font-style: italic;
+  line-height: 1.6;
+  padding: 10px 14px;
+  margin: 0 0 10px 0;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  border-left: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.tc-flagger-card-explanation {
+  font-size: 13px;
+  color: #c8c8d8;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.tc-flagger-locate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #8a8aa0;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.tc-flagger-locate-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #c0c0d0;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ----------------------------------------------------------
+   IN-PAGE HIGHLIGHTS
+   ---------------------------------------------------------- */
+
+.tc-flagger-highlight {
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+.tc-flagger-highlight-critical {
+  background-color: rgba(255, 77, 79, 0.18) !important;
+  outline: 2px solid rgba(255, 77, 79, 0.4) !important;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.tc-flagger-highlight-warning {
+  background-color: rgba(250, 173, 20, 0.15) !important;
+  outline: 2px solid rgba(250, 173, 20, 0.35) !important;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.tc-flagger-highlight-info {
+  background-color: rgba(24, 144, 255, 0.12) !important;
+  outline: 2px solid rgba(24, 144, 255, 0.3) !important;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE
+   ---------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  #tc-flagger-panel {
+    width: 100vw;
+  }
+
+  #tc-flagger-badge {
+    bottom: 16px;
+    right: 16px;
+  }
+}

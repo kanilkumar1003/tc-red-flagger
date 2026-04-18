@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T&C Red Flagger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="popup-brand">
+        <span class="popup-logo">🛡️</span>
+        <div>
+          <h1 class="popup-title">T&C Red Flagger</h1>
+          <p class="popup-tagline">Your Legal Guard Dog</p>
+        </div>
+      </div>
+      <div class="popup-status" id="popup-status">
+        <span class="popup-status-dot"></span>
+        <span class="popup-status-text">Active</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="popup-main">
+      <!-- Toggle -->
+      <div class="popup-setting">
+        <div class="popup-setting-info">
+          <span class="popup-setting-label">Extension Enabled</span>
+          <span class="popup-setting-desc">Scan T&C pages automatically</span>
+        </div>
+        <label class="popup-toggle">
+          <input type="checkbox" id="toggle-enabled" checked>
+          <span class="popup-toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- API Key -->
+      <div class="popup-section">
+        <label class="popup-section-label" for="api-key-input">Gemini API Key</label>
+        <div class="popup-key-input-wrap">
+          <input
+            type="password"
+            id="api-key-input"
+            class="popup-key-input"
+            placeholder="Enter your Gemini API key"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button class="popup-key-toggle" id="toggle-key-visibility" title="Show/Hide">
+            👁️
+          </button>
+        </div>
+        <button class="popup-save-btn" id="save-key-btn">Save API Key</button>
+        <div class="popup-key-status" id="key-status"></div>
+        <a
+          href="https://aistudio.google.com/apikey"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="popup-key-link"
+        >
+          🔗 Get a free API key from Google AI Studio
+        </a>
+      </div>
+
+      <!-- Manual Scan -->
+      <div class="popup-section">
+        <button class="popup-scan-btn" id="manual-scan-btn">
+          <span class="popup-scan-icon">🔍</span>
+          Scan This Page
+        </button>
+        <p class="popup-scan-hint">Force-scan the current page even if no T&C detected</p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <p class="popup-disclaimer">
+        ⚠️ <strong>Disclaimer:</strong> This is an AI-powered analysis tool, <strong>NOT legal advice</strong>. 
+        AI can make mistakes. Always consult a qualified attorney.
+      </p>
+      <p class="popup-version">v1.0.0 · Powered by Gemini Flash</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
